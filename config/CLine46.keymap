@@ -52,31 +52,33 @@
 
         // Bluetooth プロファイル切替: 選んだプロファイルに切り替えた後、他のプロファイルのホストを切断する。
         // 先に SEL してから DISC する(逆だと旧プロファイルが active のうちに advertising が再開し再接続されやすい)。
+        // SEL の後 BT_DISC_DELAY_MS 待ってから DISC する(切り替え直後に切断すると、接続直後に切られる症状があったため)。
         // 未接続プロファイルへの DISC はエラーになるが、マクロはそのまま次へ進む。
+#define BT_DISC_DELAY_MS 1000
         ZMK_MACRO(bt_sel_excl_0,
             wait-ms = <0>;
             tap-ms = <0>;
-            bindings = <&bt BT_SEL 0>, <&bt BT_DISC 1>, <&bt BT_DISC 2>, <&bt BT_DISC 3>, <&bt BT_DISC 4>;
+            bindings = <&macro_wait_time BT_DISC_DELAY_MS>, <&bt BT_SEL 0>, <&macro_wait_time 0>, <&bt BT_DISC 1>, <&bt BT_DISC 2>, <&bt BT_DISC 3>, <&bt BT_DISC 4>;
         )
         ZMK_MACRO(bt_sel_excl_1,
             wait-ms = <0>;
             tap-ms = <0>;
-            bindings = <&bt BT_SEL 1>, <&bt BT_DISC 0>, <&bt BT_DISC 2>, <&bt BT_DISC 3>, <&bt BT_DISC 4>;
+            bindings = <&macro_wait_time BT_DISC_DELAY_MS>, <&bt BT_SEL 1>, <&macro_wait_time 0>, <&bt BT_DISC 0>, <&bt BT_DISC 2>, <&bt BT_DISC 3>, <&bt BT_DISC 4>;
         )
         ZMK_MACRO(bt_sel_excl_2,
             wait-ms = <0>;
             tap-ms = <0>;
-            bindings = <&bt BT_SEL 2>, <&bt BT_DISC 0>, <&bt BT_DISC 1>, <&bt BT_DISC 3>, <&bt BT_DISC 4>;
+            bindings = <&macro_wait_time BT_DISC_DELAY_MS>, <&bt BT_SEL 2>, <&macro_wait_time 0>, <&bt BT_DISC 0>, <&bt BT_DISC 1>, <&bt BT_DISC 3>, <&bt BT_DISC 4>;
         )
         ZMK_MACRO(bt_sel_excl_3,
             wait-ms = <0>;
             tap-ms = <0>;
-            bindings = <&bt BT_SEL 3>, <&bt BT_DISC 0>, <&bt BT_DISC 1>, <&bt BT_DISC 2>, <&bt BT_DISC 4>;
+            bindings = <&macro_wait_time BT_DISC_DELAY_MS>, <&bt BT_SEL 3>, <&macro_wait_time 0>, <&bt BT_DISC 0>, <&bt BT_DISC 1>, <&bt BT_DISC 2>, <&bt BT_DISC 4>;
         )
         ZMK_MACRO(bt_sel_excl_4,
             wait-ms = <0>;
             tap-ms = <0>;
-            bindings = <&bt BT_SEL 4>, <&bt BT_DISC 0>, <&bt BT_DISC 1>, <&bt BT_DISC 2>, <&bt BT_DISC 3>;
+            bindings = <&macro_wait_time BT_DISC_DELAY_MS>, <&bt BT_SEL 4>, <&macro_wait_time 0>, <&bt BT_DISC 0>, <&bt BT_DISC 1>, <&bt BT_DISC 2>, <&bt BT_DISC 3>;
         )
     };
 
