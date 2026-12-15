@@ -94,3 +94,11 @@
     // 12:LCTRL 19/20/21:MB1/MB3/MB2 24:LSHIFT 31/32/33:MB4/RG(W)/MB5 35:RSHIFT 40/43:L/R_COMMAND
     excluded-positions = <12 19 20 21 24 31 32 33 35 40 43>;
 };
+
+// トラックボール(マウス移動)速度の初期値: multiplier / divisor = 3/2 = 1.5 倍。
+// DYA Studio で設定していた値と同じ。settings_reset 後もこの値から始まる。
+// 一度 DYA Studio で変更すると、そちらが保存されて以後優先される。
+&mouse_runtime_input_processor {
+    scale-multiplier = <3>;
+    scale-divisor = <2>;
+};
