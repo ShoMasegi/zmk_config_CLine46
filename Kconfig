@@ -1,0 +1,8 @@
+config ZMK_BLE_EXCLUSIVE_PROFILE
+    bool "Disconnect hosts of other BLE profiles once the active profile is connected"
+    depends on ZMK_BLE && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+
+config ZMK_BLE_EXCLUSIVE_PROFILE_DELAY_MS
+    int "Delay (ms) after the active profile connects before disconnecting the other hosts"
+    default 500
+    depends on ZMK_BLE_EXCLUSIVE_PROFILE
