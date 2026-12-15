@@ -1,0 +1,1 @@
+target_sources_ifdef(CONFIG_ZMK_BLE_EXCLUSIVE_PROFILE app PRIVATE src/ble_exclusive_profile.c)

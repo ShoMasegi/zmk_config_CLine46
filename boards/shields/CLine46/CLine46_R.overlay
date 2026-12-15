@@ -49,7 +49,7 @@
 
     trackball: trackball@0 {
         status = "okay";
-        compatible = "pixart,pmw3610";
+        compatible = "pixart,pmw3610-alt";
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&xiao_d 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
@@ -80,8 +80,34 @@
             <&zip_xy_to_scroll_mapper>,                         //スクロールモードに変更
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
             //<&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,   //スクロールのY軸反転
-            <&zip_scroll_scaler 1 8>;                           //スクロール量を1/8倍
+            <&scroll_runtime_input_processor>;                  //スクロール量・軸スナップをDYA Studioから調整可能に
     };
+};
+
+// スクロール用のランタイム入力プロセッサ。
+//
+// 従来の <&zip_scroll_scaler 1 8> を置き換えたもの。scaler は再ビルドしないと
+// 変更できなかったが、これに替えるとスクロール量を DYA Studio の
+// 「トラックボール設定」から調整できるようになる。あわせて軸スナップ
+// (移動を縦横どちらかに固定する機能。表計算ソフトなどで有用) も利用できる。
+//
+// 注意: このノードは runtime-input-processor.dtsi 内で /omit-if-no-ref/ 指定
+// されているため、ここで参照して初めて firmware に組み込まれる。参照が無いと
+// DYA Studio のプロセッサ一覧にも現れない。
+//
+// 下の初期値は従来の <&zip_scroll_scaler 1 8> と同じ 1/8 倍。
+// 一度 DYA Studio で変更すると、そちらが保存されて以後優先される。
+&scroll_runtime_input_processor {
+    scale-multiplier = <1>;
+    scale-divisor = <8>;
+};
+
+// トラックボール(マウス移動)速度の初期値: multiplier / divisor = 3/2 = 1.5 倍。
+// DYA Studio で設定していた値と同じ。settings_reset 後もこの値から始まる。
+// 一度 DYA Studio で変更すると、そちらが保存されて以後優先される。
+&mouse_runtime_input_processor {
+    scale-multiplier = <3>;
+    scale-divisor = <2>;
 };
 
 // オートマウスレイヤー(レイヤー4)の誤起動対策:
