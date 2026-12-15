@@ -102,6 +102,14 @@
     scale-divisor = <8>;
 };
 
+// トラックボール(マウス移動)速度の初期値: multiplier / divisor = 3/2 = 1.5 倍。
+// DYA Studio で設定していた値と同じ。settings_reset 後もこの値から始まる。
+// 一度 DYA Studio で変更すると、そちらが保存されて以後優先される。
+&mouse_runtime_input_processor {
+    scale-multiplier = <3>;
+    scale-divisor = <2>;
+};
+
 // オートマウスレイヤー(レイヤー4)の誤起動対策:
 // 直前のキー入力から require-prior-idle-ms (ms) はオートマウスレイヤーを発動させない。
 // タイピング中の手の振動やボールへの軽い接触による誤起動を防ぐ。まず 400ms から開始し調整する。
