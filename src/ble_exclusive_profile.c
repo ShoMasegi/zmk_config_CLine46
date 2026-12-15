@@ -9,6 +9,7 @@
 
 #include <zephyr/kernel.h>
 #include <zephyr/bluetooth/addr.h>
+#include <zephyr/bluetooth/conn.h>
 #include <zephyr/logging/log.h>
 
 #include <zmk/ble.h>
@@ -51,3 +52,15 @@ static int ble_exclusive_profile_listener(const zmk_event_t *eh) {
 
 ZMK_LISTENER(ble_exclusive_profile, ble_exclusive_profile_listener);
 ZMK_SUBSCRIPTION(ble_exclusive_profile, zmk_ble_active_profile_changed);
+
+// A host of another profile can still connect while the active one is connected (e.g. with
+// directed advertising enabled). The work re-checks the state, so just schedule it.
+static void connected(struct bt_conn *conn, uint8_t err) {
+    if (!err) {
+        k_work_reschedule(&disconnect_work, K_MSEC(CONFIG_ZMK_BLE_EXCLUSIVE_PROFILE_DELAY_MS));
+    }
+}
+
+BT_CONN_CB_DEFINE(ble_exclusive_profile_conn_cb) = {
+    .connected = connected,
+};
